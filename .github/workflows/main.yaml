@@ -13,9 +13,6 @@ jobs:
         if: github.ref == 'refs/heads/main'
         run: echo "Deploying application to Production"
 
-      - name: Run if test branch push
-        if: github.ref == 'refs/heads/test'
-        run: echo "Deploying application to Testing"
-
+      
       - name: Common step
         run: echo "Pipeline execution completed"
