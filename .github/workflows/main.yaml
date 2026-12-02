@@ -1,19 +1,21 @@
-name: test-output
-on: push
+name: test-if
+on:
+  push:
+    branches:
+      - main
+      - test
+
 jobs:
-  build:
-   runs-on: ubuntu-latest
-   outputs:
-     Image_tag: ${{ steps.tag.outputs.version }}
-   steps:
-     - name: generate tag
-       id: tag
-       run: echo "version=0.1" >> $GITHUB_OUTPUT
-  deploy:
+  test:
     runs-on: ubuntu-latest
-    needs: build
     steps:
-      - name: deploy
-        run: |
-          echo "Deploy version: ${{ needs.build.outputs.Image_tag }}"
-     
+      - name: Run if main branch push
+        if: github.ref == 'refs/heads/main'
+        run: echo "Deploying application to Production"
+
+      - name: Run if test branch push
+        if: github.ref == 'refs/heads/test'
+        run: echo "Deploying application to Testing"
+
+      - name: Common step
+        run: echo "Pipeline execution completed"
