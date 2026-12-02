@@ -15,5 +15,5 @@ jobs:
     steps:
       - name: deploy
         run: |
-          echo "deploy: ${{ needs.build.outputs.version }}
+          echo "deploy: ${{ needs.build.outputs.version }}"
      
