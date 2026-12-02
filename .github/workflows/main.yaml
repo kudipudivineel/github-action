@@ -7,7 +7,7 @@ jobs:
       - name: Generate Image Tag
         id: Image
         run: |
-          "tag=v1.0.${GITHUB_RUN_NUMBER}" >> $GITHUB_OUTPUT
+          echo "tag=v1.0.${GITHUB_RUN_NUMBER}" >> $GITHUB_OUTPUT
       - name: Display Image Tag
         run: |
           echo "Docker Image tag: ${{ steps.Image.outputs.tag }}"
