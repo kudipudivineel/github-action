@@ -1,28 +1,12 @@
-name: test
-on: workflow_dispatch
+name: test-output
+on: push
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: print a file
-        run: echo "vineel"
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - name: print a name
-        run: echo "vineel"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        '
+      - name: Generate Image Tag
+        id: Image
+        run: echo "tag=1.0" >> GITHUB_OUTPUT
+      - name: Display Image Tag
+        run: |
+          echo "Docker image tag: ${{ steps.Image.outputs.tag }}"
