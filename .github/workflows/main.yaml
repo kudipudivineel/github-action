@@ -1,18 +1,13 @@
-name: test-if
-on:
+name: authorized user check
+on: 
   push:
     branches:
       - main
       - test
-
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     steps:
-      - name: Run if main branch push
-        if: github.ref == 'refs/heads/main'
-        run: echo "Deploying application to Production"
-
-      
-      - name: Common step
-        run: echo "Pipeline execution completed"
+      - name: check authorizer user
+        if: github.actor == 'vineel' || github.ref_name == 'main'
+        run: echo "Authorized developer trigger pipeline"
