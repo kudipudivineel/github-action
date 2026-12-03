@@ -1,13 +1,22 @@
-name: authorized user check
+name: build & deploy
 on: 
   push:
     branches:
       - main
-      - test
+  pull_request:
+    types:
+      - opened
+      - synchronize
 jobs:
-  test:
-    runs-on: ubuntu-24.04-arm
+  build:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main'
     steps:
-      - name: check authorizer user
-        if: github.actor == 'durga' && github.ref_name == 'main'
-        run: echo "Authorized developer trigger pipeline"
+      - name: build step
+        run: echo "building the application"
+  deploy:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref_name == 'main'
+    steps:
+      - name: deploy step
+        run: echo "app is deploying"
