@@ -9,5 +9,5 @@ jobs:
     runs-on: ubuntu-24.04-arm
     steps:
       - name: check authorizer user
-        if: github.actor == 'vineel' || github.ref_name == 'main'
+        if: github.actor == 'durga' && github.ref_name == 'main'
         run: echo "Authorized developer trigger pipeline"
