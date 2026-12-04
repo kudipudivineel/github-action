@@ -3,6 +3,6 @@ on:
   push: 
 jobs:
   call-greeting:
-    uses: kudipudivineel/resuable-demo/.github/workflows/reusable.yml@main
+    uses: kudipudivineel/reusable-demo/.github/workflows/reusable.yml@main
     with:
       name: "vineel"
