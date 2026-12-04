@@ -3,5 +3,5 @@ on:
   push: 
 jobs:
   call-greeting:
-    uses: kudipudivineel/reusable-demo/.github/workflows/reusable.yml@main
+    uses: Raajarapu/reusable/.github/workflows/reusable.yaml@main
     
